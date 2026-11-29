@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
   import { onBeforeUnmount, onMounted, watch } from "vue";
-  import "@houheaven/kit-styles/animation.css";
+  import "@houheaven/kit-styles/animation.less";
 
   interface IfImageDialogProps {
     image: string;
