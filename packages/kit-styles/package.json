@@ -1,23 +1,11 @@
 {
   "name": "@houheaven/kit-styles",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "description": "通用/公共样式（reset、animation 等）",
   "exports": {
-    "./reset.css": "./dist/reset.css",
-    "./utility.css": "./dist/utility.css",
-    "./animation.css": "./dist/animation.css",
-    "./component-reset.less": "./src/mixins/component-reset.less"
-  },
-  "files": [
-    "dist"
-  ],
-  "scripts": {
-    "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs --watch",
-    "clean": "rm -rf dist .turbo"
-  },
-  "devDependencies": {
-    "less": "4.4.1"
+    "./*.css": "./src/*.css",
+    "./*.less": "./src/*.less",
+    "./mixins/*.less": "./src/mixins/*.less"
   }
 }
