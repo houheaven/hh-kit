@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
-import "@houheaven/kit-styles/animation.css";
+import "@houheaven/kit-styles/animation.less";
 import "./hh-image-dialog.css";
 
 interface HhImageDialogProps {
@@ -75,9 +75,6 @@ function useVueTransition(isOpen: boolean, name: string, enterMs: number, leaveM
   return { isMounted, className };
 }
 
-// React Hook 规则要求组件函数名首字母大写;JSX 组件必须 PascalCase,
-// 这里不可避免与仓库 naming-convention 中"变量必须 strictCamelCase"冲突,禁用此规则
-// eslint-disable-next-line @typescript-eslint/naming-convention
 const HhImageDialog = (props: HhImageDialogProps): React.JSX.Element | null => {
   const { isOpen, onOpenChange, image, text = "" } = props;
   const mask = useVueTransition(isOpen, "fade", 300, 200);
