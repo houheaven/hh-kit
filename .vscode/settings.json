@@ -2,8 +2,8 @@
   // ========================================================
   // VScode Config
   // 作者：立树
-  // 版本：1.4.4
-  // 日期：2026-10-16
+  // 版本：1.4.5
+  // 日期：2026-11-30
   // ========================================================
   // 工作台
   "workbench.colorTheme": "Visual Studio Dark",
@@ -27,6 +27,7 @@
   "files.associations": {                                                 // 文件关联
     "settings.json": "jsonc",                                             // 修改 json 文件关联为 jsonc，可以使其关闭 Prettier 格式化
     "tsconfig.json": "jsonc",                                             // 修改 json 文件关联为 jsonc，可以使其关闭 Prettier 格式化
+    "**/tsconfig/*.json": "jsonc",                                        // 修改 json 文件关联为 jsonc，可以使其关闭 Prettier 格式化
     "turbo.json": "jsonc",                                                // 修改 json 文件关联为 jsonc，可以使其关闭 Prettier 格式化
     // "**/*/file_name.json": "jsonc",
   },
