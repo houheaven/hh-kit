@@ -6,7 +6,8 @@
   "exports": {
     "./reset.css": "./dist/reset.css",
     "./utility.css": "./dist/utility.css",
-    "./animation.css": "./dist/animation.css"
+    "./animation.css": "./dist/animation.css",
+    "./component-reset.less": "./src/mixins/component-reset.less"
   },
   "files": [
     "dist"
