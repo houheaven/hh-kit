@@ -20,25 +20,20 @@ export default [
   ...hhEslintConfigHelper.configs.typescript,
   ...hhEslintConfigHelper.configs.vue3Ts,
   ...hhEslintConfigHelper.configs.reactTsx,
-  {
-    rules: {
-      "react/forbid-component-props": "off",
-    },
-  },
   // {
-  //   files: ["**/*.tsx", "**/*.ts"],
   //   rules: {
-  //     "@typescript-eslint/naming-convention": [
-  //       "error",
-  //       {
-  //         "selector": "property",
-  //         "format": ["strictCamelCase", "StrictPascalCase"],
-  //         "filter": {
-  //           "regex": "^(@)$",
-  //           "match": false,
-  //         },
+  //     "@typescript-eslint/consistent-return": "off",
+  //     "react/jsx-one-expression-per-line": "off",
+  //   },
+  // },
+  // {
+  //   settings: {
+  //     "import/resolver": {
+  //       typescript: {
+  //         alwaysTryTypes: true,
+  //         extensions: [".js", ".jsx", ".ts", ".tsx"],
   //       },
-  //     ],
+  //     },
   //   },
   // },
 ];
