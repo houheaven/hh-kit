@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -12,6 +12,7 @@
     "@houheaven/kit-assets": "workspace:*",
     "@houheaven/kit-react": "workspace:*",
     "@houheaven/kit-tokens": "workspace:*",
+    "antd": "6.7.2",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-router-dom": "7.18.7"

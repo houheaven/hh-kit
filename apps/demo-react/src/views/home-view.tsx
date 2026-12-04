@@ -1,8 +1,8 @@
 
 import React, { useCallback } from "react";
+import { Button } from "antd";
 import { useNavigate } from "react-router-dom";
-import HhFooter from "@houheaven/kit-react/hh-footer";
-import VButton from "../components/v-button.tsx";
+import { Layout } from "@houheaven/kit-react";
 import "./home-view.css";
 
 interface NavEntry {
@@ -11,9 +11,8 @@ interface NavEntry {
 }
 
 const entries: NavEntry[] = [
-  { path: "/hh-footer", label: "hhFooter" },
-  { path: "/hh-image-dialog", label: "hhImageDialog" },
   { path: "/layout", label: "Layout" },
+  { path: "/image-dialog", label: "ImageDialog" },
 ];
 
 interface NavItemProps {
@@ -26,16 +25,16 @@ const NavItem = ({ entry }: NavItemProps): React.JSX.Element => {
     navigate(entry.path);
   }, [navigate, entry.path]);
   return (
-    <VButton type="primary" onClick={handleClick}>{entry.label}</VButton>
+    <Button type="primary" onClick={handleClick}>{entry.label}</Button>
   );
 };
 
 const HomeView = (): React.JSX.Element => (
-  <div className="home-view">
-    <header className="hero">
+  <Layout className="home-view">
+    <Layout.Header className="hero">
       <h1>hh-kit React Demo</h1>
       <p className="subtitle">React 18 组件预览与调试</p>
-    </header>
+    </Layout.Header>
 
     <section className="nav-section">
       <h2>组件导航</h2>
@@ -45,9 +44,7 @@ const HomeView = (): React.JSX.Element => (
         ))}
       </div>
     </section>
-
-    <HhFooter useHouheavenData />
-  </div>
+  </Layout>
 );
 
 export default HomeView;
