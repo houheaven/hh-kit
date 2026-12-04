@@ -3,16 +3,23 @@ import React from "react";
 import "./style/layout.less";
 
 interface LayoutProps {
+  className?: string;
+  footerMode?: "below-fold" | "within-viewport";
   children: React.ReactNode;
 }
 
 const Layout = (props: LayoutProps): React.JSX.Element => {
-  const { children } = props;
+  // Props
+  const className = props.className ?? "";
+  const footerMode = props.footerMode ?? "below-fold";
+  const children = props.children;
+
+  // ClassNames
+  const classNames = `hh-layout footer-mode-${footerMode} ${className}`;
+
   return (
-    <div className="hh-layout">
-      <div className="hh-layout-body">
-        <main className="hh-layout-content">{children}</main>
-      </div>
+    <div className={classNames}>
+      {children}
     </div>
   );
 };

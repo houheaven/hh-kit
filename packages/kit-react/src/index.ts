@@ -1,12 +1,10 @@
 
-import hhFooter from "./hh-footer";
-import hhImageDialog from "./hh-image-dialog";
 import Layout from "./layout";
+import ImageDialog from "./image-dialog";
 
 export {
-  hhFooter as HhFooter,
-  hhImageDialog as HhImageDialog,
   Layout,
+  ImageDialog,
 };
 
 export {

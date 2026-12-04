@@ -1,19 +1,33 @@
 
+@import (reference) "@houheaven/kit-styles/mixins/hh-component-reset.less";
+
+// @import url("./temp.less");
+
+:root {
+  --hh-layout-header-height: 0px;
+  --hh-layout-content-height: 0px;
+  --hh-layout-footer-height: 0px;
+  --hh-layout-padding: 0px;
+}
+
 .hh-layout {
   min-height: 100vh;
-}
-
-.hh-layout-body {
-  min-height: 0;
-}
-
-.hh-layout-sidebar,
-.hh-layout-content {
-  border: 3px solid #0f0;
-}
-
-@media (max-width: 719px) {
-  .hh-layout-body {
-    grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  border: 1px solid #f00;
+  .hh-component-reset();
+  // Footer 组件在首屏以下
+  &.footer-mode-below-fold .hh-layout-content {
+    min-height: calc(100vh - var(--hh-layout-header-height));
   }
+  // Footer 组件在首屏视口内
+  &.footer-mode-within-viewport .hh-layout-content {
+    min-height: calc(100vh - var(--hh-layout-header-height) - var(--hh-layout-footer-height));
+  }
+}
+
+.hh-layout-content {
+  padding: var(--hh-layout-padding);
+  box-sizing: border-box;
+  border: 3px solid #0f0;
+  .hh-component-reset();
 }

@@ -13,10 +13,6 @@
   "bugs": {
     "url": "https://github.com/houheaven/hh-kit/issues"
   },
-  "sideEffects": [
-    "**/*.css",
-    "**/*.less"
-  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -28,18 +24,6 @@
       "require": "./dist/index.cjs"
     },
     "./style.css": "./dist/style.css",
-    "./hh-footer": {
-      "types": "./dist/hh-footer/index.d.ts",
-      "import": "./dist/hh-footer/index.js",
-      "require": "./dist/hh-footer/index.cjs"
-    },
-    "./hh-footer/style.css": "./dist/hh-footer/style.css",
-    "./hh-image-dialog": {
-      "types": "./dist/hh-image-dialog/index.d.ts",
-      "import": "./dist/hh-image-dialog/index.js",
-      "require": "./dist/hh-image-dialog/index.cjs"
-    },
-    "./hh-image-dialog/style.css": "./dist/hh-image-dialog/style.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -69,15 +53,15 @@
     "@houheaven/tsconfig": "workspace:*",
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
-    "@vitejs/plugin-react": "4.7.0",
-    "less": "4.4.1",
+    "@vitejs/plugin-react": "6.3.1",
+    "less": "4.9.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-router-dom": "7.18.7",
-    "rollup-plugin-visualizer": "^7.1.1",
+    "rollup-plugin-visualizer": "7.3.0",
     "typescript": "5.9.3",
-    "vite": "7.3.6",
-    "vite-plugin-dts": "5.1.0",
-    "vite-plugin-lib-inject-css": "^2.2.2"
+    "vite": "8.4.1",
+    "vite-plugin-dts": "5.1.2",
+    "vite-plugin-lib-inject-css": "2.2.2"
   }
 }

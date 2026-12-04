@@ -1,0 +1,55 @@
+
+@import (reference) "@houheaven/kit-styles/mixins/hh-component-reset.less";
+
+:root {
+  --hh-layout-header-height: 80px;
+  --hh-layout-header-padding: 20px;
+}
+
+.hh-router-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--hh-layout-header-height));
+  padding: calc(var(--hh-layout-header-padding));
+  background: #393d49;
+  box-sizing: border-box;
+  // 组件内部标签重置样式
+  .hh-component-reset();
+  h1 {
+    display: flex;
+    align-items: center;
+  }
+  h1 a {
+    display: block;
+    margin: 0;
+    font-weight: normal;
+    font-size: 28px;
+    line-height: 1em;
+    color: #fff;
+  }
+  h1 p {
+    margin: 0 0 0 10px;
+    font-weight: normal;
+    font-size: 20px;
+    line-height: 1em;
+    color: #fff;
+    opacity: 0.7;
+  }
+  &__more {
+    padding: 0 1em;
+    font-size: 15px;
+    line-height: 35px;
+    color: #94979e;
+    background: #393d49;
+    border: 1px solid #94979e;
+    border-radius: 3em;
+    transition: all 0.3s ease 0s;
+    &:hover {
+      color: #c4c7d2;
+      border: 1px solid #c4c7d2;
+    }
+  }
+}

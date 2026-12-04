@@ -3,9 +3,9 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
 import "@houheaven/kit-styles/animation.less";
-import "./hh-image-dialog.css";
+import "./image-dialog.css";
 
-interface HhImageDialogProps {
+interface ImageDialogProps {
   // 弹窗显隐(受控)
   isOpen: boolean;
   // 显隐状态变更回调,遮罩点击、ESC 会调用 onOpenChange(false)
@@ -75,7 +75,7 @@ function useVueTransition(isOpen: boolean, name: string, enterMs: number, leaveM
   return { isMounted, className };
 }
 
-const HhImageDialog = (props: HhImageDialogProps): React.JSX.Element | null => {
+const ImageDialog = (props: ImageDialogProps): React.JSX.Element | null => {
   const { isOpen, onOpenChange, image, text = "" } = props;
   const mask = useVueTransition(isOpen, "fade", 300, 200);
   const wrap = useVueTransition(isOpen, "slideDown", 300, 200);
@@ -122,11 +122,11 @@ const HhImageDialog = (props: HhImageDialogProps): React.JSX.Element | null => {
   );
 };
 
-HhImageDialog.defaultProps = {
+ImageDialog.defaultProps = {
   text: "",
 };
 
-export default HhImageDialog;
+export default ImageDialog;
 export type {
-  HhImageDialogProps,
+  ImageDialogProps,
 };
