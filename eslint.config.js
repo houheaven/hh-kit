@@ -5,7 +5,6 @@ export default [
   {
     ignores: [
       ".agents/**",
-      ".changeset/**",
       ".claude/**",
       ".stuff/**",
       ".trae/**",

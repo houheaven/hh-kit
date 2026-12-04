@@ -36,7 +36,7 @@ updated: 2026-12-05
 - 只处理版本发布所需的公开包文件、相关源码提交和本地 tag，不自行修改业务源码。
 - 不使用 `git add .` 或 `git add -A`；每次只暂存明确列出的文件。
 - 不覆盖、删除或移动已有 tag，不使用 `--force`。
-- 不默认运行 `pnpm release*`、`changeset publish` 或 `npm publish`。这些命令会直接发布到 npm，与本 Skill 的本地准备流程不同。
+- 不默认运行 `npm publish`，此命令会直接发布到 npm，与本 Skill 的本地准备流程不同。
 - 不默认推送 commit 或 tag。只有用户明确要求推送时才执行；推送 `kit-*.v*` tag 会触发 `.github/workflows/npm-publish.yml` 并真实发布到 npm，执行前必须向用户说明这一后果。
 - 保留工作区中的无关改动，不修改、不暂存、不回退。若无关改动与目标发布文件重叠，或导致无法可靠验证本次发布，则停止并报告。
 - 任何提交前都必须检查索引。若暂存区包含不属于当前提交的文件，停止并报告；不要替用户取消暂存，也不要让普通 `git commit` 带入这些文件。
@@ -81,7 +81,7 @@ updated: 2026-12-05
 对每个目标包分别更新：
 
 1. 将 `package.json` 的 `version` 改为目标版本。
-2. 在 `CHANGELOG.md` 包标题后追加最新版本段，沿用 Changesets 风格，不加 `v` 前缀和日期：
+2. 在 `CHANGELOG.md` 包标题后追加最新版本段，沿用文件现有格式，不加 `v` 前缀和日期：
 
    ```markdown
    ## X.Y.Z
@@ -95,14 +95,7 @@ updated: 2026-12-05
 3. 当安装方式、导出入口、组件 API、peer dependencies、使用示例或迁移方式发生变化时，同步更新该包 `README.md`。是否更新 README 取决于用户文档是否失真，不取决于版本级别。
 4. 不修改根目录版本；根 `package.json` 的 `@houheaven/kit-monorepo` 是私有 workspace，不是发布版本来源。
 
-本 Skill 直接维护目标包版本和 CHANGELOG。检查待处理 Changeset 时只匹配 `.changeset/*.md` 且明确排除固定存在的 `.changeset/README.md`。不要在没有待处理 Changeset 时运行 `pnpm version-packages`。
-
-若存在真正的待处理 Changeset，先说明它可能批量修改或删除文件，再由用户选择二选一：
-
-- 使用 Changesets 流程消费记录，并采用它生成的版本和 CHANGELOG；
-- 使用本 Skill 的逐包流程，并先决定如何移除或改写对应 Changeset，避免未来再次升级同一变更。
-
-不得把两套版本结果混用，也不得在手工发布完成后遗留会重复 bump 同一变更的 Changeset。
+本 Skill 直接维护目标包版本和 CHANGELOG，不依赖其他版本管理工具生成或应用版本变更。
 
 ## Step 4：验证目标包
 

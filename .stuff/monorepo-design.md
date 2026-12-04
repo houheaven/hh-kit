@@ -18,7 +18,6 @@
 | 设计资产 | kit-tokens、kit-icons、kit-styles | 三包各司其职 |
 | kit-icons 产物 | 同时输出 Vue / React 组件 | 兼顾开发体验与 tree-shaking |
 | kit-styles 定位 | 只放通用/公共样式 | 组件样式由 kit-vue/kit-react 各自 bundle |
-| 版本管理 | changesets | Monorepo 版本管理事实标准 |
 | 版本策略 | Independent 独立版本号 | 两个对外包各自迭代 |
 
 
@@ -41,8 +40,6 @@ hh-kit/                              # @houheaven/kit-monorepo (root, private)
 │   ├── tsconfig/                    # @houheaven/tsconfig       [private]
 │   └── eslint-config/               # @houheaven/eslint-config  [private]
 ├── scripts/                         # 仓库级脚本
-├── .changeset/
-│   └── config.json
 ├── pnpm-workspace.yaml
 ├── turbo.json
 ├── tsconfig.base.json
@@ -111,7 +108,7 @@ turborepo 核心能力:
 
 私有包(kit-core、kit-shared、kit-tokens 等)的处理关键:
 
-1. **package.json 加 `"private": true`**,changesets 自动跳过
+1. **package.json 加 `"private": true`**
 2. **kit-vue / kit-react 打包时必须 bundle 私有包**,不能作为 external:
 
     ```ts
@@ -224,30 +221,10 @@ packages:
     "test":             "turbo run test",
     "lint":             "turbo run lint",
     "typecheck":        "turbo run typecheck",
-    "clean":            "turbo run clean && rm -rf node_modules",
-    "changeset":        "changeset",
-    "version-packages": "changeset version",
-    "release":          "turbo run build --filter=./packages/kit-vue --filter=./packages/kit-react && changeset publish"
+    "clean":            "turbo run clean && rm -rf node_modules"
   }
 }
 ```
-
-### .changeset/config.json
-
-```json
-{
-  "changelog": "@changesets/cli/changelog",
-  "commit": false,
-  "fixed": [],
-  "linked": [],
-  "access": "public",
-  "baseBranch": "main",
-  "updateInternalDependencies": "patch",
-  "ignore": []
-}
-```
-
-> 私有包由 `"private": true` 自动跳过发布,无需在 `ignore` 里重复声明。
 
 
 ## 六、常用工作流
@@ -271,11 +248,7 @@ pnpm lint                                   # 全量 lint
 
 ### 版本发布
 
-```bash
-pnpm changeset          # 交互式:选包 → 选 patch/minor/major → 写变更描述
-pnpm version-packages   # 应用变更,更新 package.json 版本号 + CHANGELOG
-pnpm release            # 构建 + 发布到 npm(只推 kit-vue / kit-react)
-```
+使用 `hh-npm-release` Skill 发布版本。
 
 
 ## 七、工具链选型速览
@@ -284,7 +257,6 @@ pnpm release            # 构建 + 发布到 npm(只推 kit-vue / kit-react)
 |---|---|---|
 | 包管理 | pnpm workspaces | 硬链接节省磁盘,严格依赖隔离 |
 | 任务编排 | turborepo | 增量缓存 + 并行 |
-| 版本发布 | changesets | 独立版本号,Monorepo 事实标准 |
 | 库打包(纯 TS) | tsup | ESM/CJS/DTS 一键出,零配置 |
 | 库打包(Vue/React) | vite + vite-plugin-dts | 处理 SFC/JSX,产出 style.css |
 | 类型 | TypeScript project references | 增量类型检查 |
@@ -312,4 +284,3 @@ pnpm release            # 构建 + 发布到 npm(只推 kit-vue / kit-react)
 3. **同层禁止互相依赖**:kit-vue 不能依赖 kit-react,反之亦然。跨框架逻辑要抽到 kit-core。
 4. **kit-core 保持无框架**:禁止 import 任何框架代码,否则会污染整个 L1 层。
 5. **turbo cache 命中条件**:输入(源码 + package.json + turbo.json + 依赖 lock)完全一致才命中,注意 `outputs` 字段配置。
-6. **发布前先 build**:`release` 脚本必须先 `turbo run build` 再 `changeset publish`,否则会发出空目录。

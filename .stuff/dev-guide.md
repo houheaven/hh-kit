@@ -24,15 +24,4 @@ pnpm lint
 
 ## 发布流程
 
-仓库使用 [Changesets](https://github.com/changesets/changesets) 管理版本与变更日志。
-
-```bash
-# 1. 记录一次变更
-pnpm changeset
-
-# 2. 汇总 changeset,更新 package.json 版本与 CHANGELOG
-pnpm version-packages
-
-# 3. 构建并发布至 npm
-pnpm release
-```
+使用 `hh-npm-release` Skill 发布版本。

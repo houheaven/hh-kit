@@ -8,7 +8,7 @@
 - **按需引入**：所有对外组件采用子路径导出（subpath exports），配合 tree-shaking 只打包用到的部分。
 - **CSS 自动注入**：消费方引入组件时无需手动 import 样式，构建产物自动加载对应 CSS。
 - **双格式产物**：同时输出 ESM 与 CJS，兼容 Vite / Webpack / Rollup 等主流构建工具，并附带完整 TypeScript 类型声明。
-- **Monorepo 工程化**：基于 PNPM Workspace + Turborepo 组织多包依赖，使用 Changesets 管理版本发布。
+- **Monorepo 工程化**：基于 PNPM Workspace + Turborepo 组织多包依赖。
 
 ## 仓库结构
 
