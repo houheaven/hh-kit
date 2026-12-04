@@ -27,8 +27,9 @@
     "release": "turbo run build --filter=./packages/kit-vue --filter=./packages/kit-vue2 --filter=./packages/kit-react && changeset publish",
     "release-vue": "turbo run build --filter=./packages/kit-vue && changeset publish",
     "release-vue2": "turbo run build --filter=./packages/kit-vue2 && changeset publish",
-    "release-react": "turbo run build --filter=./packages/kit-react && changeset publish",
+    "release-react": "cd ./packages/kit-react && npm pack && changeset publish",
     "npm-pack-kit-vue2": "cd packages/kit-vue2 && npm pack",
+    "npm-pack-kit-react": "cd packages/kit-react && npm pack --dry-run",
     "dev:demo-react": "pnpm -F ./apps/demo-react run dev",
     "dev:kit-react": "pnpm -F ./packages/kit-react run dev"
   },
