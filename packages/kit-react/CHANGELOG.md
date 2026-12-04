@@ -1,5 +1,15 @@
 # @houheaven/kit-react
 
+## 0.0.5
+
+### Patch Changes
+
+- 完善 React 页面布局与图片弹窗能力。
+
+  - `Layout` 新增内容区、页头、页脚等组合能力。
+  - 新增路由页头与站点页脚，便于搭建完整页面框架。
+  - 导出 `ImageDialog` 图片弹窗组件，方便展示图片内容。
+
 ## 0.0.2
 
 ### Patch Changes

@@ -5,10 +5,9 @@
 ## 特性
 
 - **React 18 + TypeScript**：完整类型定义，JSX 中即得类型提示。
-- **子路径导出**：每个组件独立入口，按需引用不引入无关代码。
+- **统一根入口**：通过具名导出按需引入 `Layout`、`ImageDialog` 和 `Icon`。
 - **CSS 自动注入**：无需手动 import 样式文件，构建时自动加载。
 - **双格式产物**：同时输出 ESM (`.js`) 与 CJS (`.cjs`)，兼容 Vite / Webpack / Rollup 等主流构建工具。
-- **Tree-shaking 友好**：`sideEffects` 精确声明，未使用的组件不进入产物。
 
 ## 安装
 
@@ -20,77 +19,73 @@ npm install @houheaven/kit-react
 yarn add @houheaven/kit-react
 ```
 
-`react >= 18` 与 `react-dom >= 18` 为 peer 依赖，请在项目中自行安装。
+`react >= 18`、`react-dom >= 18` 与 `react-router-dom >= 7`，请在项目中自行安装。
 
 ## 使用
 
-### 按需引入（推荐）
+### 根入口引入
 
-引入组件时无需手动导入 CSS，构建产物已自动注入。
-
-> **命名说明**：库内组件以小写 `hh` 前缀发布（如 `hhFooter`）。在 React JSX 中直接使用需要 PascalCase 标识符，请通过 `import HhFooter from "@houheaven/kit-react/hh-footer"` 重命名后使用；默认导出保持稳定，可自由改名。
+组件通过 `@houheaven/kit-react` 根入口导出。引入组件时无需手动导入 CSS，构建产物已自动注入。
 
 ```tsx
-import HhFooter from "@houheaven/kit-react/hh-footer";
-import HhImageDialog from "@houheaven/kit-react/hh-image-dialog";
+import { ImageDialog, Layout } from "@houheaven/kit-react";
 import { useState } from "react";
 
 export default function App() {
   const [visible, setVisible] = useState(false);
+
   return (
-    <>
-      <HhFooter useHouheavenData />
-      <HhImageDialog
-        isOpen={visible}
-        onOpenChange={setVisible}
-        image="/path/to/qrcode.jpg"
-        text="扫码关注"
-      />
-    </>
+    <Layout footerMode="within-viewport">
+      <Layout.Header>
+        <h1>页面标题</h1>
+      </Layout.Header>
+      <Layout.Content>
+        <button type="button" onClick={() => setVisible(true)}>显示图片</button>
+        <ImageDialog
+          isOpen={visible}
+          onOpenChange={setVisible}
+          image="/path/to/qrcode.jpg"
+          text="扫码关注"
+        />
+      </Layout.Content>
+      <Layout.Footer>页面页脚</Layout.Footer>
+    </Layout>
   );
 }
 ```
 
-### 全量引入
-
-```ts
-import { HhFooter, HhImageDialog } from "@houheaven/kit-react";
-```
+`Layout.RouterHeader` 会读取路由信息生成页头，使用时需要在 React Router 路由上下文中渲染。
 
 ## 组件
 
-### hh-footer
+### Layout
 
-页脚组件，支持自定义分组导航和版权信息。
+`Layout` 用于组合页面页头、内容区和页脚。`footerMode` 控制内容区最小高度：`below-fold`（默认）让页脚跟随内容，`within-viewport` 将页脚高度计入首屏布局。
 
-**Props**
+| 组件 | 用途 |
+| --- | --- |
+| `Layout.Header` | 自定义页头容器 |
+| `Layout.RouterHeader` | 根据路由信息生成的页头 |
+| `Layout.Content` | 页面内容区，默认内边距为 `20px` |
+| `Layout.Footer` | 自定义页脚容器 |
+| `Layout.SiteFooter` | 站点导航与版权页脚 |
 
-| 名称 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| groups | `FooterGroup[]` | `[]` | 自定义分组导航 |
-| copyright | `string` | `""` | 版权文字 |
-
-**示例**
+`Layout.SiteFooter` 可通过 `groups` 和 `copyright` 提供自定义内容；设置 `useHouheavenData` 后使用内置站点数据。
 
 ```tsx
-import HhFooter from "@houheaven/kit-react/hh-footer";
-import type { FooterGroup } from "@houheaven/kit-assets/data/hh-footer-types";
-
-const groups: FooterGroup[] = [
-  {
-    title: "产品",
-    links: [
-      { label: "官网", href: "https://example.com" },
-    ],
-  },
-];
+import { Layout } from "@houheaven/kit-react";
 
 export function Page() {
-  return <HhFooter groups={groups} copyright="© 2026 houheaven" />;
+  return (
+    <Layout>
+      <Layout.Content>页面内容</Layout.Content>
+      <Layout.SiteFooter useHouheavenData />
+    </Layout>
+  );
 }
 ```
 
-### hh-image-dialog
+### ImageDialog
 
 图片弹窗组件，用于展示二维码等图片。受控使用 `isOpen` + `onOpenChange`，点击遮罩或按 ESC 键关闭。
 
@@ -106,15 +101,15 @@ export function Page() {
 **示例**
 
 ```tsx
+import { ImageDialog } from "@houheaven/kit-react";
 import { useState } from "react";
-import HhImageDialog from "@houheaven/kit-react/hh-image-dialog";
 
 export function Preview() {
   const [visible, setVisible] = useState(false);
   return (
     <>
       <button type="button" onClick={() => setVisible(true)}>显示图片</button>
-      <HhImageDialog
+      <ImageDialog
         isOpen={visible}
         onOpenChange={setVisible}
         image="/path/to/qrcode.jpg"
@@ -126,6 +121,8 @@ export function Preview() {
 ```
 
 ## 产物结构
+
+构建会为根入口和组件目录生成产物。组件请从 `@houheaven/kit-react` 根入口引入；需要手动导入合并样式时，可使用 `@houheaven/kit-react/style.css`。当前未开放组件子路径导入。
 
 ```
 dist/
