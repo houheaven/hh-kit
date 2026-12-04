@@ -1,0 +1,19 @@
+
+.hh-layout {
+  min-height: 100vh;
+}
+
+.hh-layout-body {
+  min-height: 0;
+}
+
+.hh-layout-sidebar,
+.hh-layout-content {
+  border: 3px solid #0f0;
+}
+
+@media (max-width: 719px) {
+  .hh-layout-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
