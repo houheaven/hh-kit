@@ -58,9 +58,9 @@ export default defineConfig({
       },
     },
     // 产物写入不应触发 watch 的下一轮构建。
-    watch: {
+    watch: process.argv.includes("--watch") ? {
       exclude: ["**/dist/**"],
-    },
+    } : null,
     // 路由与 React 依赖由宿主提供，保证组件共享同一份 Router 上下文
     rollupOptions: {
       external: ["react", "react/jsx-runtime", "react-dom", "react-router-dom"],
