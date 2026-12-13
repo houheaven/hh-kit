@@ -1,20 +1,22 @@
 ---
 name: "hh-npm-release"
-description: "为 kit-vue、kit-vue2 或 kit-react 等发行包准备 npm 新版本、更新 CHANGELOG、创建发布提交或版本 tag。"
+description: "Use when 用户要求为 hh-kit 的公开 npm 包准备新版本、更新 CHANGELOG、创建发布提交或本地版本 tag。"
 argument-hint: "[kit-vue|kit-vue2|kit-react] [patch|minor|major|目标版本] [发布说明]"
 user-invocable: true
 disable-model-invocation: true
 author: 立树
-version: 1.0.0
+version: 1.1.0
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-14
 ---
 
 # hh-kit npm 版本发布
 
 ## 核心原则
 
-为本仓库的公开包准备可核对、可回退的版本提交和本地 tag。每个包独立定版、独立提交、独立打 tag；推送 tag 会触发 GitHub Actions 真正发布到 npm，因此默认只创建本地提交和 tag，不推送、不执行本地发布命令。
+调用本 Skill 即表示完整执行一次本地发布准备：自动分析受影响的公开包，提交 `packages/` 内与发布相关的已有源码改动，确定版本，更新发布文件，完成验证，并为每个目标包分别创建发布提交和本地 tag。除非遇到本 Skill 明确规定的停止条件，否则不要再要求用户逐项授权提交或打 tag。
+
+本 Skill 到本地 tag 为止。永不推送 commit 或 tag，永不运行 `npm publish` 或根目录 release scripts，也不跟踪 GitHub Actions。使用者需要在 Skill 完成后自行推送 tag，才能触发真实 npm 发布。
 
 ## 发布对象
 
@@ -24,102 +26,106 @@ updated: 2026-12-05
 | `@houheaven/kit-vue2` | `packages/kit-vue2/` | `kit-vue2.v<version>` |
 | `@houheaven/kit-react` | `packages/kit-react/` | `kit-react.v<version>` |
 
-其他 `packages/*` 和 `configs/*` 当前均为内部包，不单独发布。它们的改动若进入公开包构建产物，应发布受影响的公开包：
+其他 `packages/*` 是内部包，不单独发布。内部包发生变化时，必须从当前仓库的依赖、import、构建配置和实际产物动态判断它影响哪些公开包；不要维护或依赖固定目录名单。公开包自身发生用户可感知或产物变化时，直接将其纳入发布范围。
 
-- `kit-assets`、`kit-core`、`kit-icons`、`kit-shared`、`kit-styles` 的改动可能影响 `kit-vue` 和 `kit-react`；根据实际 import、构建配置和 diff 判断，不要只看目录名。
-- `kit-core` 依赖 `kit-shared`，因此 `kit-shared` 的行为变化也可能经 `kit-core` 传递。
-- `kit-vue2` 当前不依赖这些 workspace 内部包；除非实际代码或依赖关系已改变，不要因为共享包改动自动发布它。
-- 用户明确指定发布范围时遵从用户要求；若该范围明显遗漏受影响的公开包，先说明风险并暂停创建 tag。
+## 默认调用
 
-## 强制边界
+```text
+$hh-npm-release
+```
 
-- 只处理版本发布所需的公开包文件、相关源码提交和本地 tag，不自行修改业务源码。
-- 不使用 `git add .` 或 `git add -A`；每次只暂存明确列出的文件。
-- 不覆盖、删除或移动已有 tag，不使用 `--force`。
-- 不默认运行 `npm publish`，此命令会直接发布到 npm，与本 Skill 的本地准备流程不同。
-- 不默认推送 commit 或 tag。只有用户明确要求推送时才执行；推送 `kit-*.v*` tag 会触发 `.github/workflows/npm-publish.yml` 并真实发布到 npm，执行前必须向用户说明这一后果。
-- 保留工作区中的无关改动，不修改、不暂存、不回退。若无关改动与目标发布文件重叠，或导致无法可靠验证本次发布，则停止并报告。
-- 任何提交前都必须检查索引。若暂存区包含不属于当前提交的文件，停止并报告；不要替用户取消暂存，也不要让普通 `git commit` 带入这些文件。
-- 源码提交使用 `hh-git-commit-message` Skill。发布提交遵守该 Skill 的现行格式。
+所有参数均可省略。无参数时自动发布全部受影响的公开包，并根据实际公开行为判断每个包的 SemVer 级别。用户给出的包、版本级别、目标版本或发布说明是约束，不是启动后续阶段所需的额外授权。
 
-## 执行阶段与授权
+## 强制边界与停止条件
 
-只执行用户请求覆盖的阶段，不因 Skill 被触发就自动走完整流程：
+- 只自动提交 `packages/` 内与本次发布相关的已有改动，不为了发布自行修改业务源码。
+- `packages/` 外存在任何已暂存、未暂存或未跟踪改动时，在修改文件、提交或打 tag 前立即停止并列出阻塞文件。不得忽略、暂存、修改或提交这些范围外改动。
+- 不使用 `git add .`、`git add -A`、通配符暂存或其他会扩大范围的命令；每次只暂存经过核对的精确文件。
+- 不自动取消用户已有的暂存内容，不覆盖、删除或移动已有 tag，不使用 `--force`。
+- 不推送 commit 或 tag，不运行 `npm publish`，不运行会直接发布的脚本。即使用户要求“完整发布”或“推送”，也只完成本地发布准备并提供需要手动推送的精确 tag。
+- 版本、发布范围、暂存边界、网络重复检查或验证结果无法可靠确定时停止并报告；时间压力和“不要再问”不能成为猜测或绕过检查的理由。
+- 任一阶段失败后不回滚、不删除或移动已经完成的源码提交、发布提交或 tag；停止并报告完整的部分完成状态。
 
-1. 用户只要求更新版本、CHANGELOG 或 README：只编辑并验证文件，不提交、不打 tag。
-2. 用户要求创建发布提交：可编辑、验证并提交发布文件，但不打 tag。
-3. 用户要求打 tag、完成本地发布准备或完整执行本 Skill：可创建发布提交和本地 tag，但不推送。
-4. 用户明确要求推送普通 commit：只推送指定分支，不推送 tag。
-5. 用户明确要求推送发布 tag 或发布到 npm：执行“推送与发布”阶段；这是触发真实 npm 发布的外部操作。
+## Step 1：检查基线并确定发布范围
 
-提交已有源码改动也需要用户请求包含“提交源码”或“完成发布流程”；仅更新 CHANGELOG 时不得自动提交源码。若授权范围不清楚，在首次 commit 或 tag 前停下确认。
+1. 检查 `git status --short`、`git diff --cached --name-status`、工作区 diff、近期提交和现有 tag。先执行 `packages/` 外改动的停止规则。
+2. 读取三个公开包及相关内部包的 `package.json`、源码 import、exports、构建配置和实际依赖关系，同时读取 `.github/workflows/npm-publish.yml`，以当前仓库为准确认包名和 tag 规则。
+3. 对每个公开包查看自其最近有效 tag 以来的已提交 diff，并结合当前 `packages/` 内未提交改动，识别真实的用户可见变化和产物变化。
+4. 无参数时将全部受影响公开包纳入范围。用户明确指定范围时遵从该约束；若实际分析表明范围遗漏受影响的公开包，停止且不创建任何新 tag。
+5. 记录每个目标包的 npm 已发布版本、最近有效 tag 版本、`HEAD` 中版本、工作区版本和计划版本。工作区已提前改到计划版本时只复核，不再次递增。
 
-## Step 1：检查发布基线
+不要仅根据目录名、提交标题或文件名判断影响范围和 CHANGELOG。内部包只有在变化能够进入公开包产物或改变其行为时，才触发对应公开包发布。
 
-1. 检查 `git status --short`、暂存区、工作区、近期提交和现有 tag，识别用户已有改动，不要覆盖。
-2. 单独检查 `git diff --cached --name-status`。后续每次 commit 前，暂存区必须只包含该次提交的精确文件；存在用户预先暂存的无关文件时停止，不得自动取消暂存。
-3. 读取目标包的 `package.json`、`CHANGELOG.md`、`README.md`、相关源码 diff，以及 `.github/workflows/npm-publish.yml`。以仓库当前配置为准，不沿用记忆中的包名或 tag 规则。
-4. 分别记录 npm 已发布版本、最新有效 tag 版本、`HEAD` 中的包版本、工作区中的包版本和用户计划版本。工作区已提前改到计划版本时，复核现有准备，不要再次递增。
-5. 确认计划版本高于 npm 已发布版本，且没有被 tag 或 npm 使用：
+## Step 2：提交相关源码
+
+发布文件更新前，自动提交 `packages/` 内与本次发布相关的已有源码、配置和文档改动。
+
+1. 按“一个完整改动目的”分组，允许同一目的跨多个 `packages/<目录>/`；不要机械地按目录拆分，也不要把不同目的合并。
+2. **REQUIRED SUB-SKILL:** 每个源码提交都使用 `hh-git-commit-message` 生成并执行提交。
+3. 保留用户已有的暂存边界：
+   - 已暂存内容与本次发布相关且只表达一个目的时，先按现有暂存内容提交，不额外混入未暂存文件。
+   - 同一文件同时有 staged 和 unstaged 改动时，先提交 staged 内容，再将剩余 unstaged 内容作为后续改动重新分析。
+   - 暂存区混有范围外文件、无关改动或多个无法安全区分的目的时停止；不得自动取消暂存或重组用户的索引。
+4. 对未暂存内容，每次只暂存当前目的的精确文件。提交前检查完整 staged diff 和文件清单；提交后检查 `git show --check --stat HEAD`、`git show --format= --name-status HEAD` 及剩余状态。
+5. `package.json` 或 README 中已有的依赖、脚本、配置、API 文档等非发布改动，先放入对应源码提交；版本号、CHANGELOG 和本次发布所需的 README 更新留到发布提交。
+6. 与本次发布无关但位于 `packages/` 内的改动保持不动；若它与目标发布文件重叠或使验证无法隔离，则停止。
+
+所有待发布源码提交完成后，重新确认没有遗漏相关的 `packages/` 改动，再进入版本文件更新。
+
+## Step 3：确定版本并更新发布文件
+
+对每个目标包独立处理，不假设多个包版本相同：
+
+1. 用户给出目标版本或升级级别时按其要求执行，但计划版本必须高于 npm 已发布版本，且未被本地 tag、远端 tag 或 npm 使用。
+2. 未指定时根据实际公开行为自动判断 SemVer：
+   - 不兼容的公开行为变化使用 major；
+   - 向后兼容的新公开能力使用 minor；
+   - 向后兼容的修复使用 patch。
+3. 无法可靠判断兼容性时暂停询问，不默认猜成 patch。
+4. 在修改任何发布文件前，分别确认计划版本未被使用：
    - 本地 tag：`git tag --list '<package>.v<version>'`；
    - 远端 tag：`git ls-remote --tags origin 'refs/tags/<package>.v<version>'`；
    - npm 版本：`npm view @houheaven/<package>@<version> version`。
-6. 区分“目标版本不存在”和网络、认证、registry 错误；不能把任意 `npm view` 非零退出都解释为版本可用。若网络检查不可用，记录未完成的检查并停止创建 tag，除非用户明确接受该风险。
-7. 查看自上一个对应包 tag 以来的已提交 diff，并结合未提交源码改动，确定真实的用户可见变化。不要仅根据提交标题或文件名编写 CHANGELOG。
 
-若待发布源码尚未提交，先按改动目的和包边界拆分暂存，并调用 `hh-git-commit-message` 逐个提交。每次提交后检查 `git show --stat --oneline HEAD` 和剩余工作区；版本文件留到发布提交中。
-
-## Step 2：确定版本和发布范围
-
-- 用户给出目标版本或升级级别时按其要求执行，但仍验证版本必须高于当前版本且未被使用。
-- 未指定时，根据实际公开行为按 SemVer 判断；只有纯修复且无不兼容变化时才默认 patch。无法判断兼容性时先询问，不要猜测。
-- 每个公开包独立读取、独立递增版本，不假设多个包版本一致。
-- 内部实现改动只有在影响公开包产物或行为时，才触发对应公开包的新版本。
-
-## Step 3：更新发布文件
-
-对每个目标包分别更新：
-
-1. 将 `package.json` 的 `version` 改为目标版本。
-2. 在 `CHANGELOG.md` 包标题后追加最新版本段，沿用文件现有格式，不加 `v` 前缀和日期：
+   必须区分“版本不存在”和网络、认证、registry 错误。任何检查不能可靠完成时，在编辑版本、CHANGELOG 或 README 前停止；不得把非零退出一律解释为版本可用。
+5. 将目标包 `package.json` 的 `version` 改为计划版本。
+6. 在目标包 `CHANGELOG.md` 包标题后追加最新版本段，沿用现有格式，不加 `v` 前缀和日期：
 
    ```markdown
    ## X.Y.Z
 
    ### Patch Changes
 
-   - <准确说明用户可感知的变化>
+   - <可从 diff 验证的用户可感知变化>
    ```
 
-   根据版本级别使用 `Major Changes`、`Minor Changes` 或 `Patch Changes`。说明必须能从 diff 验证；写清新增、修复、移除或迁移内容，避免“优化功能”之类的空泛描述。
-3. 当安装方式、导出入口、组件 API、peer dependencies、使用示例或迁移方式发生变化时，同步更新该包 `README.md`。是否更新 README 取决于用户文档是否失真，不取决于版本级别。
-4. 不修改根目录版本；根 `package.json` 的 `@houheaven/kit-monorepo` 是私有 workspace，不是发布版本来源。
-
-本 Skill 直接维护目标包版本和 CHANGELOG，不依赖其他版本管理工具生成或应用版本变更。
+   根据版本级别使用 `Major Changes`、`Minor Changes` 或 `Patch Changes`。写清新增、修复、移除或迁移内容，不使用“优化功能”之类无法核对的描述。
+7. 安装方式、导出入口、组件 API、peer dependencies、使用示例或迁移方式发生变化时，同步更新目标包 README；是否更新取决于公开文档是否会失真，不取决于版本级别。
+8. 不修改根目录版本。历史 CHANGELOG 条目落后于既有版本或 tag 时，不补写或重排历史；只保证本次新增的首条版本与计划版本一致。
 
 ## Step 4：验证目标包
 
 对每个目标包执行并核对：
 
 1. `package.json` 是有效 JSON，`name`、`version` 与计划一致。
-2. `CHANGELOG.md` 第一条版本与包版本一致，级别和说明与 diff 一致。
-3. README 涉及的公开用法仍与 `exports`、peer dependencies 和源码导出一致。
+2. CHANGELOG 第一条版本、级别和说明与包版本及实际 diff 一致。
+3. README 中涉及的公开用法与 exports、peer dependencies 和源码导出一致。
 4. `pnpm turbo run build --filter=./packages/<package>` 成功。
-5. `pnpm turbo run typecheck --filter=./packages/<package>` 成功；若目标包存在 `lint` 脚本，再运行对应包的 lint。没有测试脚本时如实记录，不虚构测试命令。
-6. 在目标包目录运行 `npm pack --dry-run`，核对包名、版本和将要发布的文件，不保留 tarball。
-7. 对目标路径运行工作区 diff 检查；暂存后再运行 `git diff --cached --check`、检查完整暂存 diff 和文件清单。不要让无关工作区改动污染验证结论。
-8. 构建和 pack 后再次检查 `git status --short`，确认没有意外生成文件被纳入发布。
-9. 再次确认本地 tag、远端 tag 和 npm 上均不存在该版本。
+5. `pnpm turbo run typecheck --filter=./packages/<package>` 成功。
+6. 目标包存在 lint 脚本时运行对应 lint；不存在时如实记录，不虚构命令。
+7. 在目标包目录运行 `npm pack --dry-run`，核对包名、版本和将发布的文件，不保留 tarball。
+8. 运行目标路径 diff 检查和 `git diff --check`，确认构建及 pack 未产生意外文件。
+9. 再次完成本地 tag、远端 tag 和 npm 版本重复检查。
 
-任何验证失败都停止提交或打 tag；先报告失败，不要绕过检查。
+任一验证失败都停止，不提交发布文件、不创建该包 tag，也不通过缩减检查来赶进度。
 
-## Step 5：逐包提交并创建本地 tag
+## Step 5：逐包创建发布提交和本地 tag
 
 一次只处理一个公开包：
 
-1. 只暂存该包实际变更的发布文件：`package.json`、`CHANGELOG.md`，以及确有文档变化时的 `README.md`。不得把源码或其他包带入发布提交。
-2. 检查 `git diff --cached --name-status` 和完整暂存 diff；索引必须精确等于本次发布文件集合，否则停止。不要自动取消用户原有的暂存内容。
-3. 创建提交：
+1. 只暂存该包本次实际变化的 `package.json`、`CHANGELOG.md`，以及确有公开文档变化时的 README。不得把源码、其他包或其他文件带入发布提交。
+2. 检查 `git diff --cached --name-status`、完整 staged diff 和 `git diff --cached --check`；索引必须精确等于本次发布文件集合，否则停止。
+3. 创建发布提交：
 
    ```text
    build: vX.Y.Z
@@ -129,30 +135,22 @@ updated: 2026-12-05
    3. 同步更新公开用法文档。（仅 README 实际变化时保留）
    ```
 
-   当前 `hh-git-commit-message` 要求发布提交省略 scope，因此使用 `build: vX.Y.Z`；不要沿用较早历史中的 `build(<package>): vX.Y.Z`。
-4. 提交后运行 `git show --check --stat HEAD` 和 `git show --format= --name-status HEAD`，再次确认内容只属于当前包。
-5. 沿用仓库现有约定创建附注 tag：`git tag -a <package>.vX.Y.Z -m '<package>.vX.Y.Z'`。
-6. 验证 `git rev-parse '<tag>^{commit}'` 等于当前发布提交，并用 `git show --stat <tag>` 确认该提交只包含当前包的发布文件。
+   发布提交遵守 `hh-git-commit-message` 的现行格式，`build` 省略 scope。
+4. 运行 `git show --check --stat HEAD` 和 `git show --format= --name-status HEAD`，确认提交只包含当前包的发布文件。
+5. 创建附注 tag：`git tag -a <package>.vX.Y.Z -m '<package>.vX.Y.Z'`。
+6. 验证 `git rev-parse '<tag>^{commit}'` 等于当前发布提交，并用 `git show --stat <tag>` 核对内容。
 
-多个包必须分别提交、分别打 tag。如果前一个包已完成而后一个失败，不删除或移动已经创建的提交/tag；停止并报告部分完成状态。
+多个包必须分别提交、分别打 tag。前一个包已经完成而后一个失败时，保留已创建内容并停止。
 
-## Step 6：推送与真实发布（仅用户明确要求时）
+## Step 6：最终回执
 
-推送 tag 前必须：
+汇报：
 
-1. 确认当前分支是项目预期发布分支 `main`，检查本地与 `origin/main` 的 ahead/behind 状态。
-2. 先单独推送发布 commit，刷新远端状态，并确认 `git merge-base --is-ancestor '<tag>^{commit}' origin/main` 成功。
-3. 再次说明推送该 tag 会触发真实 npm 发布，并单独推送精确 tag。不得使用 `git push --follow-tags`、通配符或一次推送多个未经逐一确认的 tag。
-4. 推送后持续检查对应的 GitHub Actions 工作流。失败时不得覆盖、移动或删除远端 tag；先检查 npm 是否已出现目标版本，再调查或安全重跑工作流，避免重复发布。
-5. 只有工作流发布步骤成功且 `npm view @houheaven/<package>@<version> version` 返回目标版本，才能确认发布完成。
-
-## Step 7：最终回执
-
-向用户汇报：
-
+- 自动识别的发布范围和判断依据；
+- 每个源码提交的 hash、目的和文件范围；
 - 每个包的旧版本、新版本、发布提交 hash 和本地 tag；
-- 构建、`npm pack --dry-run`、tag/npm 重复检查的结果；
-- 工作区剩余改动，以及哪些无关改动未纳入发布提交；
-- commit 和 tag 是否仅存在本地。
+- build、typecheck、lint（如有）、`npm pack --dry-run` 和版本重复检查结果；
+- 工作区剩余改动和未纳入发布的文件；
+- 需要使用者手动推送的精确 tag 名称。
 
-只有观察到 tag 已推送且 GitHub Actions 发布任务成功后，才能声称版本已发布到 npm；仅创建本地 tag 时应明确写“已准备发布，尚未推送/发布”。
+最终回执必须明确写：**已准备发布，尚未推送/发布。** 不得声称版本已经发布到 npm。
