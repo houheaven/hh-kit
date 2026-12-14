@@ -1,12 +1,13 @@
 
-import React, { useCallback, useState } from "react";
+import type React from "react";
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "antd";
 import qrcode from "@houheaven/kit-assets/assets/wx-mp-houheaven.jpg";
 import { ImageDialog } from "@houheaven/kit-react";
 import "./image-dialog-view.css";
 
-const ImageDialogView = (): React.JSX.Element => {
+function ImageDialogView(): React.JSX.Element {
   const [isVisible, setIsVisible] = useState<boolean>(false);
   const handleOpen = useCallback((): void => {
     setIsVisible(true);
@@ -75,6 +76,6 @@ const ImageDialogView = (): React.JSX.Element => {
       </section>
     </div>
   );
-};
+}
 
 export default ImageDialogView;

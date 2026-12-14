@@ -1,11 +1,12 @@
 
-import React, { useMemo } from "react";
+import type React from "react";
+import { useMemo } from "react";
 import { Layout } from "@houheaven/kit-react";
 import type { FooterGroup } from "@houheaven/kit-assets/data/hh-footer-types";
 import demoQrcode from "@houheaven/kit-assets/assets/wx-mp-houheaven.jpg";
 import "./layout-view.css";
 
-const LayoutSiteFooter = (): React.JSX.Element => {
+function LayoutSiteFooter(): React.JSX.Element {
   // 保留静态数据结构与 demo-vue 一致;useMemo 避免每次渲染重建数组
   const customGroups = useMemo<FooterGroup[]>(() => [
     {
@@ -109,16 +110,18 @@ const LayoutSiteFooter = (): React.JSX.Element => {
       </section>
     </div>
   );
-};
+}
 
-const LayoutView = (): React.JSX.Element => (
-  <Layout footerMode="within-viewport">
-    <Layout.RouterHeader />
-    <Layout.Content padding="0">
-      <LayoutSiteFooter />
-    </Layout.Content>
-    <Layout.SiteFooter useHouheavenData />
-  </Layout>
-);
+function LayoutView(): React.JSX.Element {
+  return (
+    <Layout footerMode="within-viewport">
+      <Layout.RouterHeader />
+      <Layout.Content padding="0">
+        <LayoutSiteFooter />
+      </Layout.Content>
+      <Layout.SiteFooter useHouheavenData />
+    </Layout>
+  );
+}
 
 export default LayoutView;
