@@ -14,12 +14,12 @@
   },
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.28.0",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "test": "turbo run test",
-    "lint": "eslint . && turbo run lint",
+    "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean && rm -rf node_modules",
     "release-vue": "cd ./packages/kit-vue && npm pack && npm publish",
@@ -31,9 +31,9 @@
     "dev:kit-react": "pnpm -F ./packages/kit-react run dev"
   },
   "devDependencies": {
-    "@houheaven/eslint-config-helper": "3.4.3",
+    "@houheaven/eslint-config-helper": "3.5.2",
     "eslint": "9.39.5",
-    "turbo": "2.11.13",
-    "typescript": "5.9.3"
+    "turbo": "2.11.14",
+    "typescript": "6.0.3"
   }
 }

@@ -15,4 +15,4 @@ minimumReleaseAgeExclude:
   - '@turbo/windows-64@2.11.13'
   - '@turbo/windows-arm64@2.11.13'
   - turbo@2.11.13
-  - '@houheaven/eslint-config-helper@3.4.3'
+  - '@houheaven/eslint-config-helper@3.5.2'
