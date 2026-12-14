@@ -1,9 +1,9 @@
 
-import type { FooterData } from "./hh-footer-types";
+import type { SiteFooterData } from "./hh-site-footer-types";
 import wxQrcode from "../assets/wx-mp-houheaven.jpg";
 
 // houheaven footer 数据
-const hhFooterData: FooterData = {
+const hhSiteFooterData: SiteFooterData = {
   groups: [
     {
       title: "娱乐",
@@ -48,4 +48,4 @@ const hhFooterData: FooterData = {
   copyright: `Copyright © 2012-${new Date().getFullYear()} houheaven. All rights reserved.`,
 };
 
-export default hhFooterData;
+export default hhSiteFooterData;
