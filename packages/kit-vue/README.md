@@ -56,7 +56,7 @@ import { hhFooter, hhImageDialog } from "@houheaven/kit-vue";
 
 | 名称 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| groups | `FooterGroup[]` | `[]` | 自定义分组导航 |
+| groups | `SiteFooterGroup[]` | `[]` | 自定义分组导航 |
 | copyright | `string` | `""` | 版权文字 |
 
 **示例**
@@ -64,9 +64,9 @@ import { hhFooter, hhImageDialog } from "@houheaven/kit-vue";
 ```vue
 <script setup lang="ts">
   import hhFooter from "@houheaven/kit-vue/hh-footer";
-  import type { FooterGroup } from "@houheaven/kit-assets/data/hh-footer-types";
+  import type { SiteFooterGroup } from "@houheaven/kit-assets/data/hh-site-footer-types";
 
-  const groups: FooterGroup[] = [
+  const groups: SiteFooterGroup[] = [
     {
       title: "产品",
       links: [
