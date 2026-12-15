@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
   import { computed, defineAsyncComponent, ref } from "vue";
-  import hhFooterData from "@houheaven/kit-assets/data/hh-footer-data";
+  import hhFooterData from "@houheaven/kit-assets/data/hh-site-footer-data";
   import type { FooterGroup, FooterLink, FooterLinkImageDialog } from "@houheaven/kit-assets/data/hh-footer-types";
 
   interface IfFooterProps {
