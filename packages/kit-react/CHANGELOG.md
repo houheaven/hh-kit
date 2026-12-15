@@ -1,5 +1,14 @@
 # @houheaven/kit-react
 
+## 0.0.8
+
+### Patch Changes
+
+- 移除页面布局中残留的红色和绿色调试边框。
+- 更新站点页脚对 kit-assets 新数据模块的引用，并适配 Vite 8 的 Rolldown 构建配置。
+- 调整路由标题读取逻辑，仅使用字符串类型的标题值。
+- 移除图片弹窗图片的 `alt` 属性。
+
 ## 0.0.5
 
 ### Patch Changes
