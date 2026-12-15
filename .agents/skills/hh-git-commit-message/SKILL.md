@@ -74,6 +74,7 @@ cicd(github-actions): 添加 GitHub Actions 工作流
 
 ## scope 作用域规则
 
+- `root`: 根目录文件
 - `ai`：AI 相关文件
   - `.agents/**`
   - `.claude/**`
@@ -81,7 +82,18 @@ cicd(github-actions): 添加 GitHub Actions 工作流
   - `.ai/**`
   - `CLUSER.md`
   - `AGENTS.md`
-- `root`: 根目录文件
+- `kit-assets`：kit-assets 私有包相关文件
+  - `packages/kit-assets/**`
+- `kit-core`：kit-core 私有包相关文件
+  - `packages/kit-core/**`
+- `kit-icons`：kit-icons 私有包相关文件
+  - `packages/kit-icons/**`
+- `kit-shared`：kit-shared 私有包相关文件
+  - `packages/kit-shared/**`
+- `kit-styles`：kit-styles 私有包相关文件
+  - `packages/kit-styles/**`
+- `kit-tokens`：kit-tokens 私有包相关文件
+  - `packages/kit-tokens/**`
 
 ## 真实提交前检查
 
