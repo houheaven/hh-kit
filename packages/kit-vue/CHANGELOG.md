@@ -1,5 +1,11 @@
 # @houheaven/kit-vue
 
+## 0.0.6
+
+### Patch Changes
+
+- 升级构建与类型检查依赖，并添加 ESLint 配置和 lint 脚本。
+
 ## 0.0.5
 
 ### Patch Changes
