@@ -31,11 +31,11 @@
 <script setup lang="ts">
   import { computed, defineAsyncComponent, ref } from "vue";
   import hhFooterData from "@houheaven/kit-assets/data/hh-site-footer-data";
-  import type { FooterGroup, FooterLink, FooterLinkImageDialog } from "@houheaven/kit-assets/data/hh-footer-types";
+  import type { SiteFooterGroup, SiteFooterLink, SiteFooterLinkImageDialog } from "@houheaven/kit-assets/data/hh-site-footer-types";
 
   interface IfFooterProps {
     // 分组导航数据
-    groups?: FooterGroup[];
+    groups?: SiteFooterGroup[];
     // 底部版权文字
     copyright?: string;
     // 开启后直接使用 houheaven 默认数据，优先级高于其它 props
@@ -54,7 +54,7 @@
   const hhImageDialog = defineAsyncComponent(async () => import("../hh-image-dialog/hh-image-dialog.vue"));
 
   // useHouheavenData 优先级最高：开启后所有字段一律取 houheaven 内置数据
-  const currentGroups = computed<FooterGroup[]>(() => (props.useHouheavenData ? hhFooterData.groups : props.groups));
+  const currentGroups = computed<SiteFooterGroup[]>(() => (props.useHouheavenData ? hhFooterData.groups : props.groups));
   const currentCopyright = computed(() => (props.useHouheavenData ? hhFooterData.copyright : props.copyright));
 
   // 图片弹窗状态
@@ -63,11 +63,11 @@
   const dialogText = ref("");
 
   // 类型守卫:配合模板中 v-if 触发 TS 类型收窄
-  function isImageDialogLink(link: FooterLink): link is FooterLinkImageDialog {
+  function isImageDialogLink(link: SiteFooterLink): link is SiteFooterLinkImageDialog {
     return link.type === "image-dialog";
   }
 
-  function openImageDialog(link: FooterLinkImageDialog): void {
+  function openImageDialog(link: SiteFooterLinkImageDialog): void {
     dialogImage.value = link.image;
     dialogText.value = link.text ?? "";
     dialogVisible.value = true;
