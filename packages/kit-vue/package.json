@@ -52,6 +52,7 @@
     "build": "vite build",
     "dev": "vite build --watch",
     "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint .",
     "clean": "rm -rf dist .turbo"
   },
   "devDependencies": {
@@ -61,14 +62,14 @@
     "@houheaven/kit-shared": "workspace:*",
     "@houheaven/kit-styles": "workspace:*",
     "@houheaven/tsconfig": "workspace:*",
-    "@vitejs/plugin-vue": "6.0.8",
-    "less": "4.4.1",
-    "rollup-plugin-visualizer": "^7.1.1",
-    "typescript": "5.9.3",
-    "vite": "7.3.6",
+    "@vitejs/plugin-vue": "6.1.1",
+    "less": "4.9.1",
+    "rollup-plugin-visualizer": "7.3.0",
+    "typescript": "6.0.3",
+    "vite": "7.3.8",
     "vite-plugin-dts": "5.1.0",
-    "vite-plugin-lib-inject-css": "^2.2.2",
-    "vue": "3.5.42",
+    "vite-plugin-lib-inject-css": "2.2.2",
+    "vue": "3.5.47",
     "vue-tsc": "3.3.11"
   },
   "peerDependencies": {
