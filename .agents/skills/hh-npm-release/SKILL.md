@@ -128,14 +128,13 @@ $hh-npm-release
 3. 创建发布提交：
 
    ```text
-   build: vX.Y.Z
+   build(<package>): vX.Y.Z
 
    1. 更新 @houheaven/<package> 的版本号。
    2. 在 CHANGELOG.md 中记录本次发布内容。
    3. 同步更新公开用法文档。（仅 README 实际变化时保留）
    ```
 
-   发布提交遵守 `hh-git-commit-message` 的现行格式，`build` 省略 scope。
 4. 运行 `git show --check --stat HEAD` 和 `git show --format= --name-status HEAD`，确认提交只包含当前包的发布文件。
 5. 创建附注 tag：`git tag -a <package>.vX.Y.Z -m '<package>.vX.Y.Z'`。
 6. 验证 `git rev-parse '<tag>^{commit}'` 等于当前发布提交，并用 `git show --stat <tag>` 核对内容。
