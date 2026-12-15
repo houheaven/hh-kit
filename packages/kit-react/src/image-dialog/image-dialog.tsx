@@ -1,9 +1,12 @@
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+/* eslint-disable react-hooks/set-state-in-effect */
+
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
 import "@houheaven/kit-styles/animation.less";
-import "./image-dialog.css";
+import "./image-dialog.less";
 
 interface ImageDialogProps {
   // 弹窗显隐(受控)
@@ -75,7 +78,7 @@ function useVueTransition(isOpen: boolean, name: string, enterMs: number, leaveM
   return { isMounted, className };
 }
 
-const ImageDialog = (props: ImageDialogProps): React.JSX.Element | null => {
+function ImageDialog(props: ImageDialogProps): React.JSX.Element | null {
   const { isOpen, onOpenChange, image, text = "" } = props;
   const mask = useVueTransition(isOpen, "fade", 300, 200);
   const wrap = useVueTransition(isOpen, "slideDown", 300, 200);
@@ -112,7 +115,7 @@ const ImageDialog = (props: ImageDialogProps): React.JSX.Element | null => {
       {wrap.isMounted ? (
         <div className={`hh-image-dialog__wrap ${wrap.className}`.trim()} onClick={handleWrapClick}>
           <div className="hh-image-dialog__card">
-            <img alt={text || ""} className="hh-image-dialog__image" src={image} />
+            <img className="hh-image-dialog__image" src={image} />
             {text ? <p className="hh-image-dialog__text">{text}</p> : null}
           </div>
         </div>
@@ -120,11 +123,7 @@ const ImageDialog = (props: ImageDialogProps): React.JSX.Element | null => {
     </>,
     document.body
   );
-};
-
-ImageDialog.defaultProps = {
-  text: "",
-};
+}
 
 export default ImageDialog;
 export type {

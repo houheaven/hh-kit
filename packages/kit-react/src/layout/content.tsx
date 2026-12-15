@@ -1,5 +1,5 @@
 
-import React from "react";
+import type React from "react";
 import type { CSSProperties } from "react";
 
 interface ContentProps {
@@ -7,7 +7,7 @@ interface ContentProps {
   children: React.ReactNode;
 }
 
-const Content = (props: ContentProps): React.ReactElement => {
+function Content(props: ContentProps): React.ReactElement {
   const padding = props.padding ?? "20px";
   const children = props.children;
 
@@ -20,6 +20,6 @@ const Content = (props: ContentProps): React.ReactElement => {
       {children}
     </div>
   );
-};
+}
 
 export default Content;

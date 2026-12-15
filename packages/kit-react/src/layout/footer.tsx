@@ -1,12 +1,13 @@
 
-import React, { useRef } from "react";
+import type React from "react";
+import { useRef } from "react";
 import useElementHeightCssVariable from "./hooks/useElementHeightCssVariable";
 
 interface FooterProps {
   children: React.ReactNode;
 }
 
-const Footer = (props: FooterProps): React.ReactElement => {
+function Footer(props: FooterProps): React.ReactElement {
   const { children } = props;
   const footerRef = useRef<HTMLDivElement>(null);
 
@@ -17,6 +18,6 @@ const Footer = (props: FooterProps): React.ReactElement => {
       {children}
     </div>
   );
-};
+}
 
 export default Footer;

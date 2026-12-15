@@ -1,7 +1,6 @@
 
-/* eslint-disable react/function-component-definition */
-
-import React, { useRef } from "react";
+import type React from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import useRouterTitle from "@/hooks/useRouterTitle";
 import useElementHeightCssVariable from "./hooks/useElementHeightCssVariable";

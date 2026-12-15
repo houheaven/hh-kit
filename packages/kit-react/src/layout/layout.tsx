@@ -1,5 +1,5 @@
 
-import React from "react";
+import type React from "react";
 import "./style/layout.less";
 
 interface LayoutProps {
@@ -8,7 +8,7 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-const Layout = (props: LayoutProps): React.JSX.Element => {
+function Layout(props: LayoutProps): React.JSX.Element {
   // Props
   const className = props.className ?? "";
   const footerMode = props.footerMode ?? "below-fold";
@@ -22,6 +22,6 @@ const Layout = (props: LayoutProps): React.JSX.Element => {
       {children}
     </div>
   );
-};
+}
 
 export default Layout;

@@ -1,39 +1,32 @@
 
-/* eslint-disable no-script-url, react/jsx-no-script-url, react/no-array-index-key, no-undefined, react/boolean-prop-naming */
-// 全文件禁用与仓库其它场景冲突的规则:
-// - script-url:footer link 使用 href="javascript:;" 拦截默认跳转,行为同 kit-vue
-// - no-array-index-key:groups/links 是纯静态数组,索引即稳定 key
-// - no-undefined:target/rel 未启用时传 undefined 才能避免属性生成
-// - boolean-prop-naming:useHouheavenData 保持与 kit-vue prop 命名对齐
+/* eslint-disable react/no-array-index-key */
+/* eslint-disable @typescript-eslint/naming-convention */
 
-import React, { useCallback, useState } from "react";
+import type React from "react";
+import { useCallback, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import hhFooterData from "@houheaven/kit-assets/data/hh-footer-data";
-import type { FooterGroup, FooterLink, FooterLinkImageDialog } from "@houheaven/kit-assets/data/hh-footer-types";
+import hhFooterData from "@houheaven/kit-assets/data/hh-site-footer-data";
+import type { SiteFooterData, SiteFooterLink, SiteFooterLinkImageDialog } from "@houheaven/kit-assets/data/hh-site-footer-types";
 import ImageDialog from "@/image-dialog/image-dialog.tsx";
 import "./style/footer-site.less";
 
-interface HhFooterProps {
-  // 分组导航数据
-  groups?: FooterGroup[];
-  // 底部版权文字
-  copyright?: string;
-  // 开启后直接使用 houheaven 默认数据,优先级高于其它 props
+interface SiteFooterProps extends Partial<SiteFooterData> {
+  // 开启后直接使用 houheaven 默认数据，优先级高于其它 props
   useHouheavenData?: boolean;
 }
 
 // 类型守卫:让 TS 缩小到 image-dialog 分支
-function isImageDialogLink(link: FooterLink): link is FooterLinkImageDialog {
+function isImageDialogLink(link: SiteFooterLink): link is SiteFooterLinkImageDialog {
   return link.type === "image-dialog";
 }
 
 interface FooterLinkItemProps {
-  link: FooterLink;
-  onImageDialog: (link: FooterLinkImageDialog) => void;
+  link: SiteFooterLink;
+  onImageDialog: (link: SiteFooterLinkImageDialog) => void;
 }
 
 // 抽出子组件规避 react/jsx-no-bind,使 map 循环里没有内联箭头
-const FooterLinkItem = (itemProps: FooterLinkItemProps): React.JSX.Element => {
+function FooterLinkItem(itemProps: FooterLinkItemProps): React.JSX.Element {
   const { link, onImageDialog } = itemProps;
   const handleImageDialog = useCallback(
     (evt: ReactMouseEvent<HTMLAnchorElement>): void => {
@@ -59,18 +52,18 @@ const FooterLinkItem = (itemProps: FooterLinkItemProps): React.JSX.Element => {
       {link.label}
     </a>
   );
-};
+}
 
-const HhFooter = (props: HhFooterProps): React.JSX.Element => {
+function SiteFooter(props: SiteFooterProps): React.JSX.Element {
   const { groups = [], copyright = "", useHouheavenData = false } = props;
-  const currentGroups: FooterGroup[] = useHouheavenData ? hhFooterData.groups : groups;
-  const currentCopyright: string = useHouheavenData ? hhFooterData.copyright : copyright;
+  const currentGroups = useHouheavenData ? hhFooterData.groups : groups;
+  const currentCopyright = useHouheavenData ? hhFooterData.copyright : copyright;
 
   const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
   const [dialogImage, setDialogImage] = useState<string>("");
   const [dialogText, setDialogText] = useState<string>("");
 
-  const openImageDialog = useCallback((link: FooterLinkImageDialog): void => {
+  const openImageDialog = useCallback((link: SiteFooterLinkImageDialog): void => {
     setDialogImage(link.image);
     setDialogText(link.text ?? "");
     setIsDialogOpen(true);
@@ -98,16 +91,16 @@ const HhFooter = (props: HhFooterProps): React.JSX.Element => {
         </div>
       </div>
       <ImageDialog
-        image={dialogImage}
         isOpen={isDialogOpen}
+        image={dialogImage}
         text={dialogText}
         onOpenChange={setIsDialogOpen}
       />
     </>
   );
-};
+}
 
-export default HhFooter;
+export default SiteFooter;
 export type {
-  HhFooterProps,
+  SiteFooterProps,
 };

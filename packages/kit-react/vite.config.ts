@@ -62,7 +62,7 @@ export default defineConfig({
       exclude: ["**/dist/**"],
     } : null,
     // 路由与 React 依赖由宿主提供，保证组件共享同一份 Router 上下文
-    rollupOptions: {
+    rolldownOptions: {
       external: ["react", "react/jsx-runtime", "react-dom", "react-router-dom"],
       output: [
         {
