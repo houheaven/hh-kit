@@ -1,5 +1,11 @@
 # @houheaven/kit-react
 
+## 0.0.11
+
+### Patch Changes
+
+- 停止在 `Layout` 容器和 `Layout.Content` 上应用通用样式重置，避免清除其内部内容的默认间距。
+
 ## 0.0.10
 
 ### Patch Changes
