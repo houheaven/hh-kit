@@ -7,18 +7,24 @@ import useElementHeightCssVariable from "./hooks/useElementHeightCssVariable";
 import "./style/header-router.less";
 
 interface HeaderRouterProps {
+  className?: string;
   title: string;
 }
 
 function Header(props: HeaderRouterProps): React.ReactElement {
+  // Props
+  const className = props.className ?? "";
   const title = props.title;
   const routeTitle = useRouterTitle();
   const headerRef = useRef<HTMLDivElement>(null);
 
+  // ClassNames
+  const classNames = `hh-router-header ${className}`;
+
   useElementHeightCssVariable(headerRef, "--hh-layout-header-height");
 
   return (
-    <div ref={headerRef} className="hh-router-header">
+    <div ref={headerRef} className={classNames}>
       <h1>
         <Link className="hh-router-header__title" to="/">{title}</Link>
         <p className="hh-router-header__subtitle">{routeTitle ? `> ${routeTitle}` : ""}</p>
