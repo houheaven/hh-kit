@@ -1,5 +1,11 @@
 # @houheaven/kit-react
 
+## 0.0.10
+
+### Patch Changes
+
+- `Layout.Content`、`Layout.Footer` 和 `Layout.RouterHeader` 新增可选的 `className` 属性，可为对应容器添加自定义类名。
+
 ## 0.0.9
 
 ### Patch Changes

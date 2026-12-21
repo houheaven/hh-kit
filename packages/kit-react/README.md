@@ -68,6 +68,8 @@ export default function App() {
 
 `Layout` 用于组合页面页头、内容区和页脚。`footerMode` 控制内容区最小高度：`below-fold`（默认）让页脚跟随内容，`within-viewport` 将页脚高度计入首屏布局。
 
+`Layout.Content`、`Layout.Footer` 和 `Layout.RouterHeader` 支持可选的 `className` 属性，会将自定义类名添加到各自的容器上。
+
 | 组件 | 用途 |
 | --- | --- |
 | `Layout.Header` | 自定义页头容器 |
