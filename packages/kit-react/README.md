@@ -54,7 +54,13 @@ export default function App() {
 }
 ```
 
-`Layout.RouterHeader` 会读取路由信息生成页头，使用时需要在 React Router 路由上下文中渲染。
+`Layout.RouterHeader` 会读取路由信息作为副标题，使用时需要在 React Router 路由上下文中渲染，并传入必填的 `title` 属性设置指向首页的标题文字：
+
+```tsx
+<Layout.RouterHeader title="站点名称" />
+```
+
+从旧版本升级时，请为已有的 `Layout.RouterHeader` 调用补充 `title` 属性；页头不再显示“更多插件”链接。
 
 ## 组件
 
@@ -65,7 +71,7 @@ export default function App() {
 | 组件 | 用途 |
 | --- | --- |
 | `Layout.Header` | 自定义页头容器 |
-| `Layout.RouterHeader` | 根据路由信息生成的页头 |
+| `Layout.RouterHeader` | 通过必填的 `title` 设置首页标题，并根据路由信息生成副标题 |
 | `Layout.Content` | 页面内容区，默认内边距为 `20px` |
 | `Layout.Footer` | 自定义页脚容器 |
 | `Layout.SiteFooter` | 站点导航与版权页脚 |

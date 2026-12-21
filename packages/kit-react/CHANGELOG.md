@@ -1,5 +1,12 @@
 # @houheaven/kit-react
 
+## 0.0.9
+
+### Patch Changes
+
+- `Layout.RouterHeader` 现在必须传入 `title` 属性，作为指向首页的标题文字；升级时需为现有调用补充该属性。
+- 移除路由页头中的“更多插件”链接。
+
 ## 0.0.8
 
 ### Patch Changes
