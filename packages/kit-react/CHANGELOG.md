@@ -1,5 +1,12 @@
 # @houheaven/kit-react
 
+## 0.0.12
+
+### Patch Changes
+
+- 移除内容区重复的 CSS padding 规则和不再使用的变量定义，保留 `Layout.Content` 的 `padding` 属性控制。
+- 为 `Layout.Header` 容器设置 `z-index: 100`。
+
 ## 0.0.11
 
 ### Patch Changes
