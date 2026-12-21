@@ -6,19 +6,24 @@ import useRouterTitle from "@/hooks/useRouterTitle";
 import useElementHeightCssVariable from "./hooks/useElementHeightCssVariable";
 import "./style/header-router.less";
 
-function Header(): React.ReactElement {
+interface HeaderRouterProps {
+  title: string;
+}
+
+function Header(props: HeaderRouterProps): React.ReactElement {
+  const title = props.title;
+  const routeTitle = useRouterTitle();
   const headerRef = useRef<HTMLDivElement>(null);
-  const title = useRouterTitle();
 
   useElementHeightCssVariable(headerRef, "--hh-layout-header-height");
 
   return (
     <div ref={headerRef} className="hh-router-header">
       <h1>
-        <Link className="hh-router-header__title" to="/">React</Link>
-        <p className="hh-router-header__subtitle">{title ? `> ${title}` : ""}</p>
+        <Link className="hh-router-header__title" to="/">{title}</Link>
+        <p className="hh-router-header__subtitle">{routeTitle ? `> ${routeTitle}` : ""}</p>
       </h1>
-      <a className="hh-router-header__more" href="http://studio.houheaven.com" rel="noreferrer" target="_blank">更多插件</a>
+      {/* <a className="hh-router-header__more" href="http://studio.houheaven.com" target="_blank">更多插件</a> */}
     </div>
   );
 }
