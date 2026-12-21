@@ -1,5 +1,5 @@
 
-@import (reference) "@houheaven/kit-styles/mixins/hh-component-reset.less";
+// @import (reference) "@houheaven/kit-styles/mixins/hh-component-reset.less";
 
 :root {
   --hh-layout-header-height: 0px;
@@ -11,7 +11,7 @@
 .hh-layout {
   min-height: 100vh;
   box-sizing: border-box;
-  .hh-component-reset();
+  // .hh-component-reset();
   // Footer 组件在首屏以下
   &.footer-mode-below-fold .hh-layout-content {
     min-height: calc(100vh - var(--hh-layout-header-height));
@@ -25,5 +25,5 @@
 .hh-layout-content {
   padding: var(--hh-layout-padding);
   box-sizing: border-box;
-  .hh-component-reset();
+  // .hh-component-reset();
 }
