@@ -3,9 +3,8 @@
 
 :root {
   --hh-layout-header-height: 0px;
-  --hh-layout-content-height: 0px;
+  // --hh-layout-content-height: 0px;
   --hh-layout-footer-height: 0px;
-  --hh-layout-padding: 0px;
 }
 
 .hh-layout {
@@ -22,8 +21,11 @@
   }
 }
 
+.hh-layout-header {
+  z-index: 100;
+}
+
 .hh-layout-content {
-  padding: var(--hh-layout-padding);
   box-sizing: border-box;
   // .hh-component-reset();
 }
