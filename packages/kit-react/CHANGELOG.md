@@ -1,5 +1,11 @@
 # @houheaven/kit-react
 
+## 0.0.13
+
+### Patch Changes
+
+- 为 `Layout.RouterHeader` 补充布局页头类名，使其应用页头层级规则。
+
 ## 0.0.12
 
 ### Patch Changes
