@@ -19,7 +19,7 @@ function Header(props: HeaderRouterProps): React.ReactElement {
   const headerRef = useRef<HTMLDivElement>(null);
 
   // ClassNames
-  const classNames = `hh-router-header ${className}`;
+  const classNames = `hh-layout-header hh-router-header ${className}`;
 
   useElementHeightCssVariable(headerRef, "--hh-layout-header-height");
 
